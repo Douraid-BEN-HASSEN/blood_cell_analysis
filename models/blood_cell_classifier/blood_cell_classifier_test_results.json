@@ -1,0 +1,83 @@
+{
+  "model_name": "blood_cell_classifier",
+  "test_accuracy": 1.0,
+  "top2_accuracy": 1.0,
+  "num_samples": 763,
+  "num_classes": 4,
+  "class_names": [
+    "EOSINOPHIL",
+    "LYMPHOCYTE",
+    "MONOCYTE",
+    "NEUTROPHIL"
+  ],
+  "classification_report": {
+    "EOSINOPHIL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 190.0
+    },
+    "LYMPHOCYTE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 229.0
+    },
+    "MONOCYTE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 164.0
+    },
+    "NEUTROPHIL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 180.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 763.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 763.0
+    }
+  },
+  "errors_per_class": [
+    {
+      "class": "EOSINOPHIL",
+      "errors": 0,
+      "total": 190,
+      "error_rate": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "class": "LYMPHOCYTE",
+      "errors": 0,
+      "total": 229,
+      "error_rate": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "class": "MONOCYTE",
+      "errors": 0,
+      "total": 164,
+      "error_rate": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "class": "NEUTROPHIL",
+      "errors": 0,
+      "total": 180,
+      "error_rate": 0.0,
+      "accuracy": 1.0
+    }
+  ],
+  "top_confusion_pairs": []
+}

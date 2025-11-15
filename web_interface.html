@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Cell Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .upload-section {
+            text-align: center;
+            padding: 40px;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            background: #f8f9ff;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-section:hover {
+            border-color: #764ba2;
+            background: #f0f1ff;
+        }
+        
+        .upload-section.dragover {
+            border-color: #764ba2;
+            background: #e8e9ff;
+            transform: scale(1.02);
+        }
+        
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .upload-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .upload-section p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .setting {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .setting label {
+            display: block;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .setting input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .image-result {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .image-result img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .details {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .details h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .wbc-list {
+            list-style: none;
+        }
+        
+        .wbc-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .wbc-type {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .wbc-confidence {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .error {
+            background: #ff4444;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩸 Blood Cell Analysis</h1>
+            <p>AI-powered detection and classification</p>
+        </div>
+        
+        <div class="content">
+            <div class="error" id="error"></div>
+            
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-icon">📤</div>
+                <h2>Upload Blood Cell Image</h2>
+                <p>Drag and drop or click to select</p>
+                <input type="file" id="fileInput" class="file-input" accept="image/*">
+                <button class="btn" onclick="document.getElementById('fileInput').click()">
+                    Select Image
+                </button>
+            </div>
+            
+            <div class="settings">
+                <div class="setting">
+                    <label for="detectionThreshold">Detection Threshold</label>
+                    <input type="number" id="detectionThreshold" min="0" max="1" step="0.05" value="0.25">
+                </div>
+                <div class="setting">
+                    <label for="classificationThreshold">Classification Threshold</label>
+                    <input type="number" id="classificationThreshold" min="0" max="1" step="0.05" value="0.5">
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button class="btn" id="analyseBtn" onclick="analyseImage()" disabled>
+                    🔬 Analyse Image
+                </button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analysing image...</p>
+            </div>
+            
+            <div class="results" id="results">
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Total Cells</h3>
+                        <div class="number" id="totalCells">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Platelets</h3>
+                        <div class="number" id="platelets">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>RBC</h3>
+                        <div class="number" id="rbc">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>WBC</h3>
+                        <div class="number" id="wbc">0</div>
+                    </div>
+                </div>
+                
+                <div class="image-result">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Annotated Image</h3>
+                    <img id="resultImage" src="" alt="Analysis result">
+                </div>
+                
+                <div class="details" id="wbcDetails" style="display: none;">
+                    <h3>WBC Details</h3>
+                    <ul class="wbc-list" id="wbcList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let selectedFile = null;
+        
+        // File input handler
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            selectedFile = e.target.files[0];
+            if (selectedFile) {
+                document.getElementById('analyseBtn').disabled = false;
+                showMessage('File selected: ' + selectedFile.name, 'success');
+            }
+        });
+        
+        // Drag and drop
+        const uploadSection = document.getElementById('uploadSection');
+        
+        uploadSection.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadSection.classList.add('dragover');
+        });
+        
+        uploadSection.addEventListener('dragleave', function() {
+            uploadSection.classList.remove('dragover');
+        });
+        
+        uploadSection.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadSection.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                selectedFile = files[0];
+                document.getElementById('fileInput').files = files;
+                document.getElementById('analyseBtn').disabled = false;
+                showMessage('File selected: ' + selectedFile.name, 'success');
+            }
+        });
+        
+        // Analyse image
+        async function analyseImage() {
+            if (!selectedFile) return;
+            
+            // Hide previous results and errors
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            // Prepare form data
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            
+            const detectionThreshold = document.getElementById('detectionThreshold').value;
+            const classificationThreshold = document.getElementById('classificationThreshold').value;
+            
+            try {
+                const response = await fetch(
+                    `${API_URL}/analyze?detection_threshold=${detectionThreshold}&classification_threshold=${classificationThreshold}`,
+                    {
+                        method: 'POST',
+                        body: formData
+                    }
+                );
+                
+                if (!response.ok) {
+                    throw new Error('Analysis failed: ' + response.statusText);
+                }
+                
+                const data = await response.json();
+                displayResults(data);
+                
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+        
+        // Display results
+        function displayResults(data) {
+            // Update stats
+            document.getElementById('totalCells').textContent = data.n_cells;
+            document.getElementById('platelets').textContent = data.n_platelets;
+            document.getElementById('rbc').textContent = data.n_rbc;
+            document.getElementById('wbc').textContent = data.n_wbc;
+            
+            // Display annotated image
+            const resultImage = document.getElementById('resultImage');
+            resultImage.src = 'data:image/png;base64,' + data.image;
+            
+            // Display WBC details if any
+            const wbcBoxes = data.bounding_boxes.filter(b => b.class_name === 'WBC');
+            if (wbcBoxes.length > 0) {
+                const wbcList = document.getElementById('wbcList');
+                wbcList.innerHTML = '';
+                
+                wbcBoxes.forEach((box, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'wbc-item';
+                    
+                    const cellType = box.cell_type || 'Unknown';
+                    const confidence = (box.classification_confidence * 100).toFixed(1);
+                    
+                    li.innerHTML = `
+                        <span class="wbc-type">${index + 1}. ${cellType}</span>
+                        <span class="wbc-confidence">${confidence}%</span>
+                    `;
+                    
+                    wbcList.appendChild(li);
+                });
+                
+                document.getElementById('wbcDetails').style.display = 'block';
+            } else {
+                document.getElementById('wbcDetails').style.display = 'none';
+            }
+            
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show error
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        // Show success message
+        function showMessage(message, type) {
+            console.log(message);
+        }
+        
+        // Check API health on load
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                
+                if (!data.models_loaded) {
+                    showError('Warning: Models not fully loaded. Check API status.');
+                }
+            } catch (error) {
+                showError('Cannot connect to API. Make sure the server is running at ' + API_URL);
+            }
+        }
+        
+        // Check health on page load
+        checkHealth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "architecture": "efficientnet_b0",
+  "pretrained": true,
+  "freeze_backbone": true,
+  "unfreeze_epoch": 10,
+  "dropout": 0.5,
+  "image_size": 128,
+  "num_classes": 4,
+  "class_names": [
+    "EOSINOPHIL",
+    "LYMPHOCYTE",
+    "MONOCYTE",
+    "NEUTROPHIL"
+  ],
+  "best_val_acc": 99.86859395532194,
+  "epochs_trained": 40,
+  "total_epochs": 150,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 15,
+  "seed": 42,
+  "date": "2025-11-15 18:04:05",
+  "dataset": "blood_cell_classification",
+  "notes": "Optimized for 128x128 blood cell images"
+}

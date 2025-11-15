@@ -1,0 +1,173 @@
+# ================================================================================
+# Blood Cell Analysis - .gitignore
+# ================================================================================
+
+# Python Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# ================================================================================
+# Datasets (too large for Git)
+# ================================================================================
+datasets/blood_cell_classification_dataset/
+datasets/blood_cell_classification_split/
+datasets/blood_cell_dataset/
+datasets/blood_cell_full_dataset/
+datasets/blood_cell_yolo/train/
+datasets/blood_cell_yolo/valid/
+datasets/blood_cell_yolo/test/
+
+# Keep directory structure and config files
+!datasets/.gitkeep
+!datasets/blood_cell_yolo/data.yaml
+
+# ================================================================================
+# Trained Models (too large for Git)
+# ================================================================================
+models/blood_cell_classifier/*.pth
+models/blood_cell_detector/*.pt
+models/blood_cell_detector/*.jpg
+models/blood_cell_detector/train_batch*.jpg
+models/blood_cell_detector/val_batch*.jpg
+
+# Keep model metadata and results
+!models/.gitkeep
+!models/blood_cell_classifier/*.json
+!models/blood_cell_classifier/*.png
+!models/blood_cell_detector/*.yaml
+!models/blood_cell_detector/*.csv
+!models/blood_cell_detector/*.png
+
+# ================================================================================
+# Documentation Images (keep for README)
+# ================================================================================
+# Keep documentation images
+!docs/*.png
+!docs/*.jpg
+!docs/*.jpeg
+
+# ================================================================================
+# Temporary Files
+# ================================================================================
+# Temporary script outputs
+scripts/generate_dataset_samples.py
+
+# Temporary results
+results/
+temp/
+tmp/
+*.tmp
+
+# Logs
+logs/
+*.log
+tensorboard_logs/
+
+# ================================================================================
+# IDE & OS Files
+# ================================================================================
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+.directory
+
+# ================================================================================
+# Credentials & Secrets
+# ================================================================================
+.env
+.env.local
+.kaggle/
+secrets/
+*.key
+*.pem
+
+# ================================================================================
+# Model Checkpoints & Weights
+# ================================================================================
+*.h5
+*.hdf5
+*.ckpt
+*.pkl
+*.pickle
+
+# ================================================================================
+# Cache
+# ================================================================================
+.cache/
+*.cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ================================================================================
+# API & Server
+# ================================================================================
+*.pid
+.uvicorn/
+
+# ================================================================================
+# Other
+# ================================================================================
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Profiling
+*.prof
+
+# Byte-compiled / optimized / DLL files
+*.pyc
+*.pyo
